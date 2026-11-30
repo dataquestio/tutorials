@@ -5,7 +5,7 @@ ConnectionError traceback partway through the day. Change fail=True to
 fail=False and run it again, without deleting the folder, to see the day
 continue from its checkpoint.
 
-Run it from the lesson folder:
+Run it from this folder:
     rm -rf test_resume && python check_resume.py   (first run)
     python check_resume.py                         (after the change)
 """

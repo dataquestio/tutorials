@@ -4,7 +4,7 @@ The fake model asks for a send_alert call on its first answer, so the day
 should pause at the approval node. Uncomment the second block to resume the
 paused day with a yes.
 
-Run it from the lesson folder, starting from an empty test folder each time:
+Run it from this folder, starting from an empty test folder each time:
     rm -rf test_approval && python check_approval.py
 """
 
