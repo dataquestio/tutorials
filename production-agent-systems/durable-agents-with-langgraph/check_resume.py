@@ -1,7 +1,7 @@
 """Check that a day picks up from its last checkpoint after a failure.
 
-The fake model starts out unreachable, so the first run ends with a
-ConnectionError traceback partway through the day. Change fail=True to
+Write the block with the model unreachable, so the first run ends with a
+ConnectionError traceback partway through the day. Then change fail=True to
 fail=False and run it again, without deleting the folder, to see the day
 continue from its checkpoint.
 
@@ -23,6 +23,8 @@ state_dir.mkdir(parents=True, exist_ok=True)
 args = argparse.Namespace(model="fake", trace_path=workspace / "trace.jsonl", max_steps=20, max_tokens_per_day=100_000)
 run_state = load_state(state_dir, "2026-06-01")
 
-# graph = make_graph(workspace, args, FakeModel(fail=True))
-# print(run_or_resume_day(graph, "2026-06-01", state_dir, run_state))
-# print(graph.get_state(thread("2026-06-01")).values["steps"])
+# Resuming from Checkpoints: a day the model can't finish, then the same day once it's back
+# TODO:
+# - Build the graph with make_graph, args, and FakeModel(fail=True), into graph
+# - Run 2026-06-01 with run_or_resume_day and print what it returns
+# - Print the steps saved on the day's thread
