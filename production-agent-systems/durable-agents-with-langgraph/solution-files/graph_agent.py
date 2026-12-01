@@ -94,8 +94,7 @@ def build_graph(config, client, checkpointer):
         # interrupt() stops the graph here and saves it. When the graph is
         # resumed, this node runs again from the top and interrupt() returns
         # the human's answer. Nothing before interrupt() may have side
-        # effects, which is why tools run in a separate node and the trace is
-        # written only after every decision is in.
+        # effects, which is why tools run in a separate node.
         calls = state["messages"][-1]["tool_calls"]
         decisions = {}
         for call in calls:
@@ -107,9 +106,8 @@ def build_graph(config, client, checkpointer):
                 decisions[call["id"]] = "allow" if answer else "deny"
             else:
                 decisions[call["id"]] = rule
-        for call in calls:
             write_event(config.trace_path, f"day-{state['day']}", state["steps"], "approval",
-                        tool=call["function"]["name"], result={"decision": decisions[call["id"]]})
+                        tool=name, result={"decision": decisions[call["id"]]})
         return {"decisions": decisions}
 
     def tools_node(state):
@@ -160,10 +158,10 @@ def run_or_resume_day(graph, day, state_dir, run_state, resume=None):
     """Run one day's thread to the end or to an approval pause. Returns "done" or "paused"."""
     saved = graph.get_state(thread(day))
     if resume is not None:
-        graph.invoke(Command(resume=resume), thread(day), durability="sync")
+        graph.invoke(Command(resume=resume), thread(day))
     elif saved.next:
         print(f"{day}: resuming from checkpoint before node {saved.next}")
-        graph.invoke(None, thread(day), durability="sync")
+        graph.invoke(None, thread(day))
     elif not saved.values:
         first = {
             "day": day,
@@ -173,7 +171,7 @@ def run_or_resume_day(graph, day, state_dir, run_state, resume=None):
             ],
             "decisions": {}, "steps": 0, "input_tokens": 0, "output_tokens": 0,
         }
-        graph.invoke(first, thread(day), durability="sync")
+        graph.invoke(first, thread(day))
 
     saved = graph.get_state(thread(day))
     if saved.interrupts:
@@ -205,9 +203,6 @@ def run_command(args):
 
     run_state = load_state(state_dir, args.start)
     while run_state["current_day"] <= args.end:
-        if run_state["tokens_used_total"] >= args.max_total_tokens:
-            print("Stopped: total_budget")
-            return
         day = run_state["current_day"]
         outcome = run_or_resume_day(graph, day, state_dir, run_state)
         if outcome == "paused":
@@ -255,7 +250,6 @@ if __name__ == "__main__":
         p.add_argument("--max-tokens-per-day", type=int, default=100_000)
     sub.choices["run"].add_argument("--start", required=True)
     sub.choices["run"].add_argument("--end", required=True)
-    sub.choices["run"].add_argument("--max-total-tokens", type=int, default=1_000_000)
     sub.choices["approve"].add_argument("--day", required=True)
     sub.choices["approve"].add_argument("--decision", choices=["yes", "no"], required=True)
     args = parser.parse_args()
