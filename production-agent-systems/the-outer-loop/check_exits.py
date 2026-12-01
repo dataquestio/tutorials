@@ -1,14 +1,10 @@
 """Check run_range's exits with the fake model, so it makes no API calls.
 
-Four calls on the same folder, at 1,050 tokens per day:
-1. June 1 to 3, which should stop with "done".
-2. Through June 5, which should resume at June 4 and stop with "done".
-3. Through June 9 with a total budget of 7,000 tokens, which should stop
-   with "total_budget" after June 7.
-4. Through June 9 with a model that can't be reached, which should end with
-   a ConnectionError traceback and leave June 8 as the day to resume.
+The calls share one test folder, at 1,050 tokens per day, so each one starts
+where the one before it left off. The last one uses a model that can't be
+reached.
 
-Run it from the lesson folder, starting from an empty test folder each time:
+Run it from this folder, starting from an empty test folder each time:
     rm -rf test_exits && python check_exits.py
 """
 
@@ -21,7 +17,8 @@ from runner import run_range
 workspace = Path("test_exits")
 config = AgentConfig(model="fake", workspace=workspace, trace_path=workspace / "trace.jsonl")
 
-# print("Stopped:", run_range("2026-06-01", "2026-06-03", config, 100_000, FakeModel()))
-# print("Stopped:", run_range("2026-06-01", "2026-06-05", config, 100_000, FakeModel()))
-# print("Stopped:", run_range("2026-06-01", "2026-06-09", config, 7_000, FakeModel()))
-# run_range("2026-06-01", "2026-06-09", config, 100_000, FakeModel(fail=True))
+# Exit Criteria: four calls on the same folder, at 1,050 tokens per day
+# TODO:
+# - Run June 1 to 3, then June 1 to 5, printing why each call stopped
+# - Run June 1 to 9 with a total budget of 7,000 tokens, printing why it stopped
+# - Run June 1 to 9 with a model that can't be reached

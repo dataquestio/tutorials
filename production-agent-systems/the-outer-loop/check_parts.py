@@ -1,9 +1,10 @@
 """Checks for the runner's parts: the clock, state, the day's task, and the approver.
 
-Each screen asks you to uncomment its own block. Earlier blocks keep running,
-so a later change that breaks an earlier function shows up right away.
+Each block names the part it checks, and its TODO lines say what to write.
+Earlier blocks keep running, so a later change that breaks an earlier function
+shows up right away.
 
-Run it from the lesson folder, starting from an empty test folder each time:
+Run it from this folder, starting from an empty test folder each time:
     rm -rf test_state && python check_parts.py
 """
 
@@ -15,31 +16,36 @@ from runner import build_day_task, load_state, next_day, queue_for_human, save_s
 
 
 # Simulated Clocks: the clock's tick, and comparing days
-# print(next_day("2026-06-30"))
-# print("2026-06-09" < "2026-06-10")
+# TODO:
+# - Print the day after 2026-06-30 and the day after 2026-12-31
+# - Print whether 2026-08-31 comes before 2026-09-01
+# - Print whether 2026-9-30 comes before 2026-10-1, written without zero padding
 
 # Persistent State: load a fresh state
-# state = load_state("test_state", "2026-06-01")
-# print(state)
+# TODO:
+# - Load the state from test_state, starting at 2026-06-01, into a variable named state
+# - Print it
 
 # Atomic Writes: save a change and load it back
-# state["completed_days"].append("2026-06-01")
-# state["current_day"] = "2026-06-02"
-# save_state("test_state", state)
-# assert load_state("test_state", "2026-06-01") == state
-# print("Saved and loaded the same state.")
+# TODO:
+# - Mark 2026-06-01 done in state and move its current day to 2026-06-02
+# - Save state to test_state
+# - Assert that loading test_state gives back the same state
+# - Print a line saying the round trip worked
 
 # Fresh Context per Run: the task for June 7, from an 18-line sample log
-# folder = Path("test_day_task")
-# folder.mkdir(exist_ok=True)
-# lines = [f"note {n}" for n in range(1, 19)]
-# (folder / "progress.md").write_text("\n".join(lines), encoding="utf-8")
-# done = ["2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06"]
-# sample = {"current_day": "2026-06-07", "completed_days": done, "tokens_used_total": 0, "pending_approvals": []}
-# print(build_day_task("2026-06-07", sample, folder))
+folder = Path("test_day_task")
+folder.mkdir(exist_ok=True)
+lines = [f"note {n}" for n in range(1, 19)]
+(folder / "progress.md").write_text("\n".join(lines), encoding="utf-8")
+done = ["2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06"]
+sample = {"current_day": "2026-06-07", "completed_days": done, "tokens_used_total": 0, "pending_approvals": []}
+# TODO:
+# - Print the task for 2026-06-07 built from sample and folder
 
-# Approval Queues: an alert request with nobody watching
-# queued = {"current_day": "2026-06-07", "completed_days": [], "tokens_used_total": 0, "pending_approvals": []}
-# permissions.APPROVER = queue_for_human(queued, "2026-06-07")
-# print(permissions.decide("send_alert", {"event_ids": ["us7000srb1"]}, DEFAULT_POLICY))
-# print(queued["pending_approvals"])
+# Closures: an alert request through your approver, with nobody watching and no model
+queued = {"current_day": "2026-06-07", "completed_days": [], "tokens_used_total": 0, "pending_approvals": []}
+# TODO:
+# - Point permissions.APPROVER at queue_for_human for queued and 2026-06-07
+# - Print the policy's decision for a send_alert request
+# - Print the queued requests

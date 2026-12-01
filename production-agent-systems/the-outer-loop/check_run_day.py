@@ -4,7 +4,7 @@ It runs one normal day, then a day where the model can't be reached. That
 second day should end the run with a ConnectionError traceback, and
 state.json should still show what the first day saved.
 
-Run it from the lesson folder, starting from an empty test folder each time:
+Run it from this folder, starting from an empty test folder each time:
     rm -rf test_run_day && python check_run_day.py
 """
 
@@ -17,7 +17,7 @@ from runner import load_state, run_day
 workspace = Path("test_run_day")
 config = AgentConfig(model="fake", workspace=workspace, trace_path=workspace / "trace.jsonl")
 
-# run_day("2026-06-01", workspace / "state", config, FakeModel())
-# print(load_state(workspace / "state", None))
-# print((workspace / "state" / "progress.md").read_text())
-# run_day("2026-06-02", workspace / "state", config, FakeModel(fail=True))
+# Commit Points: one normal day, then a day the model can't reach
+# TODO:
+# - Run 2026-06-01 with FakeModel(), then print the saved state and progress.md
+# - Run 2026-06-02 with FakeModel(fail=True)
