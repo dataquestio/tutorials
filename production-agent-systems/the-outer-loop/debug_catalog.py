@@ -5,7 +5,7 @@ empty catalog, then compares the result with the folder's own catalog. If
 they match, the folder's catalog is exactly what those days should produce.
 
 Usage (delete the last rebuild first, so it starts from an empty catalog):
-    rm -rf catalog_rebuild && python debug_catalog.py --data-dir data/usgs --workspace monitor
+    rm -rf catalog_rebuild && python debug_catalog.py --data-dir data/usgs --workspace ws_monitor
 """
 
 import argparse
