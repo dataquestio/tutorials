@@ -226,6 +226,9 @@ def approve_command(args):
     state_dir = workspace / "state"
     graph = make_graph(workspace, args)
     run_state = load_state(state_dir, args.day)
+    if not any(p["day"] == args.day for p in run_state["pending_approvals"]):
+        print(f"{args.day}: no approval waiting")
+        return
     before = day_tokens(graph, args.day)
     outcome = run_or_resume_day(graph, args.day, state_dir, run_state, resume=args.decision == "yes")
     run_state["pending_approvals"] = [p for p in run_state["pending_approvals"] if p["day"] != args.day]
