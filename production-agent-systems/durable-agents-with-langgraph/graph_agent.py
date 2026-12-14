@@ -45,10 +45,10 @@ from runner import build_day_task, load_state, next_day, save_state
 from tracing import write_event
 
 
-# LangGraph reads the graph's state from a class like this one. The ": type"
-# after each key is LangGraph's syntax, not optional decoration: it tells
-# LangGraph which keys the state has, and Annotated[..., operator.add] tells it
-# to add a node's update to the old value instead of replacing it.
+# LangGraph reads the graph's state from a class like this one. Each key gets a
+# type annotation, which Python ignores but LangGraph reads to learn the state's
+# keys. Annotated[..., operator.add] tells LangGraph to add a node's update to
+# the old value instead of replacing it.
 class DayState(TypedDict):
     # TODO:
     # - Declare the day, messages, decisions, steps, input_tokens, and output_tokens keys
@@ -215,20 +215,19 @@ if __name__ == "__main__":
     load_dotenv()
 
     parser = argparse.ArgumentParser()
-    sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("run", "approve"):
-        p = sub.add_parser(name)
-        p.add_argument("--data-dir", required=True)
-        p.add_argument("--workspace", default="workspace")
-        p.add_argument("--trace-path", default="traces/graph_trace.jsonl")
-        p.add_argument("--model", default=os.environ.get("AGENT_MODEL", "gpt-6-luna"))
-        p.add_argument("--max-steps", type=int, default=20)
-        p.add_argument("--max-tokens-per-day", type=int, default=100_000)
-    sub.choices["run"].add_argument("--start", required=True)
-    sub.choices["run"].add_argument("--end", required=True)
-    sub.choices["run"].add_argument("--max-total-tokens", type=int, default=1_000_000)
-    sub.choices["approve"].add_argument("--day", required=True)
-    sub.choices["approve"].add_argument("--decision", choices=["yes", "no"], required=True)
+    parser.add_argument("command", choices=["run", "approve"])
+    parser.add_argument("--data-dir", required=True)
+    parser.add_argument("--workspace", default="workspace")
+    parser.add_argument("--trace-path", default="traces/graph_trace.jsonl")
+    parser.add_argument("--model", default=os.environ.get("AGENT_MODEL", "gpt-6-luna"))
+    parser.add_argument("--max-steps", type=int, default=20)
+    parser.add_argument("--max-tokens-per-day", type=int, default=100_000)
+    parser.add_argument("--max-total-tokens", type=int, default=1_000_000)
+    # run needs --start and --end. approve needs --day and --decision.
+    parser.add_argument("--start")
+    parser.add_argument("--end")
+    parser.add_argument("--day")
+    parser.add_argument("--decision", choices=["yes", "no"])
     args = parser.parse_args()
 
     if args.command == "run":
