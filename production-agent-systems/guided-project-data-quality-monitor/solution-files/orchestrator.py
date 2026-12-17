@@ -15,8 +15,8 @@ data, so the orchestrator ends up passing ids back and forth. One agent with
 one context is cheaper and simpler for that kind of task.
 
 Usage:
-    python orchestrator.py --data-dir <path/to/usgs> --mode orchestrated --task "..."
-    python orchestrator.py --data-dir <path/to/usgs> --mode single --task "..."
+    python orchestrator.py --data-dir <path/to/usgs> --mode orchestrated --workspace ws_review --task "..."
+    python orchestrator.py --data-dir <path/to/usgs> --mode single --workspace ws_review --task "..."
 """
 
 import argparse
@@ -55,8 +55,9 @@ DELEGATE_SCHEMA = {
 
 # Reviews only read the feed; they must not change the catalog or send anything.
 REVIEW_POLICY = {
-    "list_files": "allow", "read_file": "allow", "run_python": "allow", "load_skill": "allow",
-    "day_summary": "allow", "write_file": "deny", "run_shell": "deny", "apply_day_to_catalog": "deny",
+    "list_files": "allow", "read_file": "allow", "run_python": "allow",
+    "load_skill": "allow", "day_summary": "allow",
+    "write_file": "deny", "run_shell": "deny", "apply_day_to_catalog": "deny",
     "flag_anomaly": "deny", "append_progress": "deny", "send_alert": "deny",
 }
 
