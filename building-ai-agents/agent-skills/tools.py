@@ -7,12 +7,17 @@ and run code. The model decides how to combine them.
 Every tool returns a dict. When something goes wrong, the tool returns
 {"error": "..."} instead of raising, so the model can read the problem and
 try something else.
+
+This is starter code. Complete each TODO as the lesson walks through it.
 """
 
 import os
 import subprocess
 import sys
 from pathlib import Path
+
+# TODO:
+# - Import load_skill from skills
 
 RUN_TIMEOUT_SECONDS = 120
 
@@ -161,6 +166,8 @@ TOOLS = {
         {"command": {"type": "string"}},
         ["command"],
     ),
+    # TODO:
+    # - Register load_skill
 }
 
 

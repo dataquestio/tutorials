@@ -5,6 +5,8 @@ This is the tool loop from the Function Calling lesson with three changes:
 1. General tools (files, Python, shell) instead of one function per question.
 2. Explicit stopping conditions: a final answer, a step limit, or a token budget.
 3. A system prompt that tells the model to check its results before answering.
+
+This is starter code. Complete each TODO as the lesson walks through it.
 """
 
 import json
@@ -15,6 +17,8 @@ import uuid
 from openai import OpenAI
 
 import memory
+# TODO:
+# - Import skills
 import tools
 from tracing import write_event
 
@@ -38,7 +42,10 @@ Tool results are cut to a few thousand characters. For large files, use run_pyth
 
 
 def build_system_prompt(workspace):
-    """The system prompt, plus notes from earlier runs if there are any."""
+    """The system prompt, the skill list, and notes from earlier runs if there are any."""
+    # TODO:
+    # - Start the prompt from SYSTEM_PROMPT plus skills.skill_index()
+    # - Add the notes to that prompt and return it
     notes = memory.load_notes(workspace)
     if notes:
         return SYSTEM_PROMPT + f"\nYour notes from earlier runs ({memory.NOTES_FILE}):\n\n{notes}\n"
@@ -151,6 +158,8 @@ def run_agent(task, config, client=None):
                 tool=name, args=arguments, result=result,
                 duration_ms=int((time.monotonic() - started) * 1000),
             )
+            # TODO:
+            # - Write a "skill_load" trace event when load_skill succeeds
             messages.append(memory.to_tool_message(tool_call.id, result))
 
         # Check the budget after the step, so the run stops before the next call.
